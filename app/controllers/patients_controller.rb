@@ -3,7 +3,7 @@ class PatientsController < ApplicationController
 
   # GET /patients or /patients.json
   def index
-    @patients = Patient.all.sort
+    @patients = Patient.order(:id)
   end
 
   # GET /patients/1 or /patients/1.json

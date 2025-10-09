@@ -1,0 +1,33 @@
+<p class="mt-3" style="color: green"><%= notice %></p>
+
+<% content_for :title, "Beds" %>
+
+<h1>Beds</h1>
+
+<div id="beds">
+  <table class="table table-striped">
+    <thead>
+      <td>Bed id</td>
+      <td>Status</td>
+      <td>Occupant id</td>
+      <td>Action</td>
+    </thead>
+    <tbody>
+      <% @beds.each do |bed| %>
+        <tr>
+          <%= render bed %>
+          <td>
+            <%= link_to "Show this bed", bed %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= link_to "New bed", new_bed_path, class: "btn btn-success" %>
+
+<hr>
+
+<%= link_to "Home", root_path, class: "btn btn-primary" %>
+<%= link_to "Patient list", patients_path, class: "btn btn-secondary" %>

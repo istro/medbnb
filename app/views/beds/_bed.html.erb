@@ -1,0 +1,13 @@
+<td>
+  <%= bed.id %>
+</td>
+<td>
+  <% if bed.patient_id.present? %>
+    Occupied
+  <% else %>
+    Vacant
+  <% end %>
+</td>
+<td>
+  <%= bed.patient_id %>
+</td>

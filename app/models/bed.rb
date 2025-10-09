@@ -17,4 +17,6 @@
 #
 class Bed < ApplicationRecord
   belongs_to :patient
+
+  scope :available -> { where(patient_id: nil) }
 end

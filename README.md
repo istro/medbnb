@@ -12,7 +12,13 @@ Basic POC app for managing admissions / discharges of patients.
 
 ## Stack
 
-Rails backed by Postgres db
+TL;DR - Rails backed by Postgres db
+
+Additional gems used and impetus:
+
+- [aasm](https://github.com/aasm/aasm?tab=readme-ov-file#activerecord) - aka `acts_as_state_machine` - allows easy definition of state transitions, enforcing defined guardrails and giving syntactic sugar to initiate transitions
+- [annotaterb](https://github.com/drwl/annotaterb) - generates schema annotations to conveniently see what the table looks like
+- [rswag](https://github.com/rswag/rswag) - api documentation gem to simplify doc generation in OpenApi spec (and maybe even show the UI?)
 
 ## Local installation on MacOS
 

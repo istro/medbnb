@@ -11,6 +11,13 @@
 #  updated_at :datetime         not null
 #
 class Patient < ApplicationRecord
+
+# Dear reader:
+
+# Making use of AASM gem gives me easy control over state transition rules
+# and provides syntactic sugar for initiating transitions (e.g. patient.admit!)
+# and finding all patients in specific state (e.g. Patient.admitted)
+
   include AASM
 
   aasm column: :status do

@@ -7,9 +7,24 @@
 
 <button id="find" class="btn btn-primary">Find</button>
 
+<%#
+Dear reader:
+Submitting search with JS is admittedly suboptimal, but it can serve to illustrate
+two things:
+- sometimes, in the interest of time "just making it work" is a valid solution
+- sometimes, very basic solutions (in this case plain JS in an IIFE) are perfectly adequate to solve the immediate need
+%>
+
 <script>
-  document.getElementById('find').addEventListener('click', () => {
-    let searchTerm = document.getElementById('name').value;
-    window.location = window.location.origin + '/patients?q=' + searchTerm;
-  });
+  (() => {
+    let submitSearch = function(e) {
+      if (e.type == 'keydown' && e.keyCode == 13 || e.type == 'click') {
+        let searchTerm = document.getElementById('name').value;
+        window.location = window.location.origin + '/patients?q=' + searchTerm;
+      }
+    };
+
+    document.getElementById('find').addEventListener('click', submitSearch);
+    document.getElementById('name').addEventListener('keydown', submitSearch);
+  })();
 </script>

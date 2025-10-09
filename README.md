@@ -29,7 +29,6 @@ Additional gems used and impetus:
 - `DELETE  /patient/:id` - deletes patient by id
 
 - `GET /beds` - returns a list of all beds
-- `GET /beds?status=[status]` - returns a list of available/occupied beds
 
 - `POST /admissions` - admits a patient eligible for admission to an available bed
 - `POST /admissions/:id/discharge` - transitions patient to `discharged` state, sets releases the bed
@@ -68,7 +67,7 @@ erDiagram
 
 ---
 
-### Reach goal - if I get everything else done before it's bedtime haha
+### Reach goal - didn't get to it, but for reference for "nice to have" future state
 ```mermaid
 erDiagram
     Patient }|--|| Admission : "has many"
@@ -147,6 +146,13 @@ TL;DR - Use Homebrew for installing postgres & rbenv, then rbenv to install ruby
 brew install postgresql
 ```
 
+_You might also need to create postgres user? My mac already had postgres installed, but if it's a fresh installation you might need to also do the following -_
+
+```
+createuser -s postgres
+brew services restart postgresql
+````
+
 3. Get [rbenv](https://github.com/rbenv/rbenv)
 
 ```
@@ -188,3 +194,49 @@ View app on [http://localhost:3000/](http://localhost:3000/)
 ## Demo site
 
 https://medbnb2-8885501937ad.herokuapp.com/
+
+## Considerations / comments / future improvements
+
+### Basic functionality
+
+- CRUD operations on patients
+- List and search patients
+- List, add, delete beds
+- Admit/discharge patients
+
+### Edge cases
+
+- Patient can be re-admitted after discharge
+- Patient can not be deleted if they had been admitted (need to keep admission records for X years for compliance)
+- Bed can not be deleted if it's occupied
+
+### General considerations
+
+- Plan things out first - I jotted down notes in a [trello board](https://trello.com/invite/b/68e70b85fc76f9fa0312766a/ATTI7b29e0db00b2b86eb0de0f16b20b7eb27E46B9C9/medbnb)
+- Start with documentation - write the README first (including db structure and basic api reference)
+- Use off the shelf frameworks/libraries to speed up development (rails, bootstrap, aasm)
+- Aim for high standards - bake api documentation into the app (didn't complete that)
+- I'm no designer, so don't spend too much time trying to make things pretty - stick with the boilerplate, focus on functionality first
+
+### Specific questions
+
+1. Scaling this to millions of beds?
+
+DB structure would expand a bit to organize things (by location, services, some other metadata) to facilitate better UI and more appropriate routing. From purely technical standpoint can't think of limiting factors just for bed count. Massive traffic might justify things like read-only replicas or sharding of the database, but I haven't worked on infra side of things enough to make a case for that.
+
+2. Real-time bed updates across multiple users?
+
+[AR transactions](https://api.rubyonrails.org/classes/ActiveRecord/Transactions/ClassMethods.html) already in place for state transitions _should_ handle race conditions. If we were to be bouncing off full capacity, perhaps some realtime availability updates to all clients via websockets could be put in place to minimize attempts to admit patients when all beds are in fact occupied
+
+3. Given more time, what would you change?
+
+Obviously first of all finish things I had set out to do:
+- Add unit and integration tests (maybe with an AI agent help haha)
+- Generate OpenAPI spec docs with Swagger gem
+- Maybe add a front-end framework (though for this simple app, I'm super impressed with how well rails does out of the box)
+- Expand functionality to have more flexibility - beds could have a ton of metadata (solo vs shared room, gender, care type, food preference for shared rooms (e.g. vegetarian)), locations could be added, filters on all different things to select correct bed before admitting a patient so they would get appropriate care
+- Add a basic auth layer
+
+4. How about authentication?
+
+Definitely integrate with a third-party service, perhaps [auth0](https://auth0.com/). Similar to sentiment expressed earlier - using existing solutions (like frameworks/libraries) provides both quicker turnaround time as well as better support and stability in the long term. Authentication is a distinct domain with specific boundaries - there are SaaS services which have whole teams focusing on solving problems within these boundaries, so a lot more cost-effective to leverage their work than invent a bicycle anew.

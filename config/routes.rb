@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  resources :beds
   # mount Rswag::Ui::Engine => '/api-docs'
   # mount Rswag::Api::Engine => '/api-docs'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -18,6 +17,7 @@ Rails.application.routes.draw do
   get "patients/search", to: "patients#search"
 
   resources :patients
+  resources :beds, only: [:index, :new, :show, :destroy]
 
   post "admissions", to: "admissions#create"
   post "admissions/:id/discharge", to: "admissions#discharge"

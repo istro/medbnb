@@ -1,0 +1,32 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: admissions
+#
+#  id             :bigint           not null, primary key
+#  discharge_time :datetime
+#  created_at     :datetime         not null
+#  updated_at     :datetime         not null
+#  bed_id         :bigint           not null
+#  patient_id     :bigint           not null
+#
+# Indexes
+#
+#  index_admissions_on_bed_id      (bed_id)
+#  index_admissions_on_patient_id  (patient_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (bed_id => beds.id)
+#  fk_rails_...  (patient_id => patients.id)
+#
+one:
+  discharge_time: 2025-10-08 22:22:35
+  patient: one
+  bed: one
+
+two:
+  discharge_time: 2025-10-08 22:22:35
+  patient: two
+  bed: two

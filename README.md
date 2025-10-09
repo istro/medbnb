@@ -4,6 +4,8 @@
 
 Basic POC app for managing admissions / discharges of patients.
 
+![homer](https://media1.tenor.com/m/GowLj6fyrHEAAAAC/the-simpsons-homer-simpson.gif)
+
 ## Project tracking
 
 [Trello](https://trello.com/invite/b/68e70b85fc76f9fa0312766a/ATTI7b29e0db00b2b86eb0de0f16b20b7eb27E46B9C9/medbnb)
@@ -65,3 +67,120 @@ rails s
 ```
 
 View app on [http://localhost:3000/](http://localhost:3000/)
+
+## DB structure
+
+### Minimal version
+
+```mermaid
+erDiagram
+    Patient }|--|| PatientStatus : "has one"
+    Patient }|--|| Admission : "has many"
+    Patient |o--o| Bed : "has zero or one"
+
+    Patient {
+        integer id
+        string first_name
+        string last_name
+        %% string gender
+        date dob
+        integer patient_status_id
+    }
+    
+    PatientStatus {
+        integer id
+        string name
+    }
+
+    Bed {
+        integer id
+        integer patient_id
+        %% integer room_id    
+    }
+
+    Admission {
+        integer id
+        integer patient_id
+        integer bed_id
+        timestamp discharge_time
+    }
+```
+
+--- 
+
+### Future state
+```mermaid
+erDiagram
+    Patient }|--|| PatientStatus : "has one"
+    Patient }|--|| Admission : "has many"
+    Patient |o--o| Bed : "has zero or one"
+    Bed }|--|| Room : "belongs to"
+    Room }|--|| Location : "belongs to"
+    Location ||--|{ LocationsCareTypes : "has many"
+    LocationsCareTypes }|--|| CareType : "has many"
+    Room ||--|{ RoomsCareTypes : "has many"
+    RoomsCareTypes }|--|| CareType : "has many"
+
+    Patient {
+        integer id
+        string first_name
+        string last_name
+        string gender
+        date dob
+        integer patient_status_id
+    }
+    
+    PatientStatus {
+        integer id
+        string name
+    }
+
+    Bed {
+        integer id
+        integer patient_id
+        integer room_id    
+    }
+
+    Admission {
+        integer id
+        integer patient_id
+        integer bed_id
+        timestamp discharge_time
+    }
+
+    Room {
+        integer id
+        string gender
+        integer location_id
+    }
+
+    Location {
+        integer id
+        string name
+    }
+
+    CareType {
+        integer id
+        string name
+    }
+
+    RoomsCareTypes {
+        integer id
+        integer room_id
+        integer care_type_id
+    }
+
+    LocationsCareTypes {
+        integer id
+        integer location_id
+        integer care_type_id
+    }
+```
+
+## Api docs
+
+TBD
+
+## Demo site
+
+TBD

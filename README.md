@@ -106,7 +106,7 @@ erDiagram
     }
 ```
 
---- 
+---
 
 ### Future state
 ```mermaid

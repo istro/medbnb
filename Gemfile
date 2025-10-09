@@ -63,3 +63,5 @@ group :test do
 end
 
 gem "rswag", "~> 2.16"
+
+gem "aasm", "~> 5.5"

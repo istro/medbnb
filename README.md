@@ -74,7 +74,6 @@ View app on [http://localhost:3000/](http://localhost:3000/)
 
 ```mermaid
 erDiagram
-    Patient }|--|| PatientStatus : "has one"
     Patient }|--|| Admission : "has many"
     Patient |o--o| Bed : "has zero or one"
 
@@ -82,20 +81,13 @@ erDiagram
         integer id
         string first_name
         string last_name
-        %% string gender
+        string state
         date dob
-        integer patient_status_id
-    }
-    
-    PatientStatus {
-        integer id
-        string name
     }
 
     Bed {
         integer id
         integer patient_id
-        %% integer room_id    
     }
 
     Admission {
@@ -111,7 +103,6 @@ erDiagram
 ### Future state
 ```mermaid
 erDiagram
-    Patient }|--|| PatientStatus : "has one"
     Patient }|--|| Admission : "has many"
     Patient |o--o| Bed : "has zero or one"
     Bed }|--|| Room : "belongs to"
@@ -125,14 +116,9 @@ erDiagram
         integer id
         string first_name
         string last_name
+        string state
         string gender
         date dob
-        integer patient_status_id
-    }
-    
-    PatientStatus {
-        integer id
-        string name
     }
 
     Bed {

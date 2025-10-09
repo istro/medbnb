@@ -1,0 +1,15 @@
+<h3>Search by name</h3>
+
+<div class="mb-3">
+  <label for="name" class="form-label">Name</label>
+  <input type="name" class="form-control" id="name" placeholder="Johnny Appleseed">
+</div>
+
+<button id="find" class="btn btn-primary">Find</button>
+
+<script>
+  document.getElementById('find').addEventListener('click', () => {
+    let searchTerm = document.getElementById('name').value;
+    window.location = window.location.origin + '/patients?q=' + searchTerm;
+  });
+</script>

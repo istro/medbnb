@@ -15,9 +15,12 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
 
   root "welcome#show"
+  get "patients/search", to: "patients#search"
 
   resources :patients
 
   post "admissions", to: "admissions#create"
   post "admissions/:id/discharge", to: "admissions#discharge"
+
+
 end

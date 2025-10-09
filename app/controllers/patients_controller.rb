@@ -3,16 +3,23 @@ class PatientsController < ApplicationController
 
   # GET /patients or /patients.json
   def index
-    @patients = Patient.order(:id)
+    if params[:q].present?
+      @patients = Patient.where("first_name ILIKE ?", "%#{params[:q]}%").or(Patient.where("last_name ILIKE ?", "%#{params[:q]}%"))
+    else
+      @patients = Patient.order(:id)
+    end
+  end
+
+  # GET /patients/new
+  def new
+    @patient = Patient.new
   end
 
   # GET /patients/1 or /patients/1.json
   def show
   end
 
-  # GET /patients/new
-  def new
-    @patient = Patient.new
+  def search
   end
 
   # GET /patients/1/edit
@@ -71,6 +78,6 @@ class PatientsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def patient_params
-      params.expect(patient: [ :dob, :first_name, :last_name, :status ])
+      params.expect(patient: [ :dob, :first_name, :last_name, :status, :q ])
     end
 end

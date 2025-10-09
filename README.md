@@ -20,59 +20,21 @@ Additional gems used and impetus:
 - [annotaterb](https://github.com/drwl/annotaterb) - generates schema annotations to conveniently see what the table looks like
 - [rswag](https://github.com/rswag/rswag) - api documentation gem to simplify doc generation in OpenApi spec (and maybe even show the UI?)
 
-## Local installation on MacOS
+## API endpoints
 
-TL;DR - Use Homebrew for installing postgres & rbenv, then rbenv to install ruby, bundler to install dependencies - and off you go!
+- `POST    /patients` - takes first/last name & dob, creates patient
+- `GET     /patients` - returns all patients (at scale would add pagination)
+- `GET     /patients?q=smith` - returns all patients with search term matching part of name
+- `UPDATE  /patient/:id` - updates patient by id
+- `DELETE  /patient/:id` - deletes patient by id
 
-1. Get [homebrew](https://brew.sh/)
+- `GET /beds` - returns a list of all beds
+- `GET /beds?status=[status]` - returns a list of available/occupied beds
 
-```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
+- `POST /admissions` - admits a patient eligible for admission to an available bed
+- `POST /admissions/:id/discharge` - transitions patient to `discharged` state, sets releases the bed
 
-2. Get [postgres](https://wiki.postgresql.org/wiki/Homebrew)
-
-```
-brew install postgresql
-```
-
-3. Get [rbenv](https://github.com/rbenv/rbenv)
-
-```
-brew install rbenv
-```
-
-4. Get [ruby 3.4.7](https://www.ruby-lang.org/en/downloads/releases/)
-
-```
-rbenv install 3.4.7
-```
-
-5. Clone this repo, change directories into it
-
-```
-git clone git@github.com:istro/medbnb.git && cd medbnb
-```
-
-6. Install dependencies
-
-```
-bundle install
-```
-
-7. Create & seed the database
-
-```
-bin/rails db:create && bin/rails db:seed
-```
-
-8. Start local server, head to localhost port 3000
-
-```
-rails s
-```
-
-View app on [http://localhost:3000/](http://localhost:3000/)
+Swagger link - TBD
 
 ## DB structure
 
@@ -106,7 +68,7 @@ erDiagram
 
 ---
 
-### Future state
+### Reach goal - if I get everything else done before it's bedtime haha
 ```mermaid
 erDiagram
     Patient }|--|| Admission : "has many"
@@ -169,9 +131,59 @@ erDiagram
     }
 ```
 
-## Api docs
+## Local installation on MacOS
 
-TBD
+TL;DR - Use Homebrew for installing postgres & rbenv, then rbenv to install ruby, bundler to install dependencies - and off you go!
+
+1. Get [homebrew](https://brew.sh/)
+
+```
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+2. Get [postgres](https://wiki.postgresql.org/wiki/Homebrew)
+
+```
+brew install postgresql
+```
+
+3. Get [rbenv](https://github.com/rbenv/rbenv)
+
+```
+brew install rbenv
+```
+
+4. Get [ruby 3.4.7](https://www.ruby-lang.org/en/downloads/releases/)
+
+```
+rbenv install 3.4.7
+```
+
+5. Clone this repo, change directories into it
+
+```
+git clone git@github.com:istro/medbnb.git && cd medbnb
+```
+
+6. Install dependencies
+
+```
+bundle install
+```
+
+7. Create & seed the database
+
+```
+bin/rails db:create && bin/rails db:seed
+```
+
+8. Start local server, head to localhost port 3000
+
+```
+rails s
+```
+
+View app on [http://localhost:3000/](http://localhost:3000/)
 
 ## Demo site
 

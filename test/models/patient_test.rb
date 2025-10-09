@@ -6,7 +6,7 @@
 #  dob        :date
 #  first_name :string
 #  last_name  :string
-#  state      :string
+#  status     :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #

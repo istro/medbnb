@@ -6,14 +6,14 @@
 #  dob        :date
 #  first_name :string
 #  last_name  :string
-#  state      :string
+#  status     :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #
 class Patient < ApplicationRecord
   include AASM
 
-  aasm do
+  aasm column: :status do
     state :registered, initial: true
     state :admitted, :discharged
 

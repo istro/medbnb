@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_09_052235) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_09_055030) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -25,7 +25,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_09_052235) do
   end
 
   create_table "beds", force: :cascade do |t|
-    t.bigint "patient_id", null: false
+    t.bigint "patient_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["patient_id"], name: "index_beds_on_patient_id"
@@ -42,5 +42,4 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_09_052235) do
 
   add_foreign_key "admissions", "beds"
   add_foreign_key "admissions", "patients"
-  add_foreign_key "beds", "patients"
 end

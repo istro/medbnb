@@ -187,4 +187,4 @@ View app on [http://localhost:3000/](http://localhost:3000/)
 
 ## Demo site
 
-https://medbnb-10beaf2fdd15.herokuapp.com/
+https://medbnb2-8885501937ad.herokuapp.com/

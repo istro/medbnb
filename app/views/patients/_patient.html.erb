@@ -1,0 +1,16 @@
+<tr>
+  <td>
+    <%= link_to "#{patient.first_name} #{patient.last_name}", patient_path(patient) %>
+  </td>
+  <td><%= patient.dob %></td>
+  <td><%= patient.status %></td>
+  <td>
+    <% if patient.admitted? %>
+      <%= button_to "Discharge", "/admissions/#{patient.id}/discharge", class: "btn btn-warning mb-2" %>
+    <% elsif Bed.available.none? %>
+      <button class="btn btn-secondary" disabled>All beds full</button>
+    <% else %>
+      <%= button_to "Admit", admissions_path, params: { patient_id: patient.id }, class: "btn btn-success mb-2" %>
+    <% end %>
+  </td>
+</tr>

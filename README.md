@@ -23,7 +23,7 @@ Additional gems used and impetus:
 ## API endpoints
 
 - `POST    /patients` - takes first/last name & dob, creates patient
-- `GET     /patients` - returns all patients (at scale would add pagination)
+- `GET     /patients.json` - returns all patients (at scale would add pagination)
 - `GET     /patients?q=smith` - returns all patients with search term matching part of name
 - `UPDATE  /patient/:id` - updates patient by id
 - `DELETE  /patient/:id` - deletes patient by id

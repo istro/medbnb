@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<table class="table">
+  <thead>
+    <td>Name</td>
+    <td>DOB</td>
+    <td>Status</td>
+    <td>Actions</td>
+  </thead>
+  <tbody>
+    <%= render @patient %>
+  </tbody>
+</table>
+
+<div>
+
+    <%= link_to "Edit this patient", edit_patient_path(@patient), class: "btn btn-success mb-2" %>
+
+    <%= button_to "Destroy this patient", @patient, method: :delete, class: "btn btn-danger mb-2" %>
+
+    <%= link_to "Back to patients", patients_path, class: "btn btn-primary" %>
+</div>

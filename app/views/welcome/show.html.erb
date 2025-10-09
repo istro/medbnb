@@ -10,12 +10,15 @@
   <h2 class="text-center my-5">Choose your adventure:</h2>
 
   <div class="col text-center">
-    <button class="btn btn-success">New patient</button>
+    <%= link_to "New patient", new_patient_path, class: "btn btn-success" %>
   </div>
+
   <div class="col text-center">
-    <button class="btn btn-primary">Patient list</button>
+    <%= link_to "Patient list", patients_path, class: "btn btn-primary" %>
   </div>
+
   <div class="col text-center">
+<%# to do - bed list %>
     <button class="btn btn-secondary">Bed list</button>
   </div>
 </div>

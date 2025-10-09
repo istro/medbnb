@@ -1,0 +1,32 @@
+<%= form_with(model: patient) do |form| %>
+  <% if patient.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(patient.errors.count, "error") %> prohibited this patient from being saved:</h2>
+
+      <ul>
+        <% patient.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group mb-3">
+    <%= form.label :dob, "Date of birth", class: 'mb-1' %>
+    <%= form.date_field :dob, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :first_name, class: 'mb-1' %>
+    <%= form.text_field :first_name, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :last_name, class: 'mb-1' %>
+    <%= form.text_field :last_name, class: "form-control" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

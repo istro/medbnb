@@ -1,0 +1,25 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Patients" %>
+
+<h1>Patients</h1>
+
+<div id="patients">
+  <table class="table table-striped">
+    <thead>
+      <td>Name</td>
+      <td>DOB</td>
+      <td>Status</td>
+      <td>Actions</td>
+    </thead>
+    <tbody>
+      <% @patients.each do |patient| %>
+        <%= link_to @patient do %>
+          <%= render patient %>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= link_to "New patient", new_patient_path, class: "btn btn-success" %>
